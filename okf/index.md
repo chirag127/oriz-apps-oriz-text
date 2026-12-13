@@ -7,6 +7,8 @@ license: "MIT"
 
 # Oriz Text knowledge
 
-- [Architecture](architecture.md): routes, basePath, Worker static assets, kit packages and AI privacy rules.
+This repo lives in the `oriz-apps` umbrella at `apps/oriz-text/`.
+
+- [Architecture](architecture.md): repo location, routes, basePath, Worker static assets, kit packages and AI privacy rules.
 - [Commands](commands.md): build, typecheck, lint, test, budget, e2e and deploy commands.
 - [Decisions](decisions.md): migrated repos, library choices and 220 KB budget.

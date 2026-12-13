@@ -9,6 +9,12 @@ generated:
 
 # Architecture
 
+## Repository location
+
+- `chirag127/oriz-text` is a submodule of the `oriz-apps` umbrella at `apps/oriz-text/`.
+- Workspace path: `C:/ws/repos/own/public/oriz-apps/apps/oriz-text` (moved from `repos/own/public/oriz-text` on 2026-12-11).
+- No relative paths leave the repo. Kit tarballs are vendored in `vendor/`; their source is `C:/ws/repos/own/public/oriz-kit/.tarballs` (from this repo: `../../../oriz-kit/.tarballs`).
+
 ## Routes under `/text/`
 
 - Next.js `basePath: '/text'` with `output: 'export'` and `trailingSlash: true`.

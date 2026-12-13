@@ -4,6 +4,14 @@ Free browser-only text tools served under `oriz.in/text/` from one static-assets
 
 Read `okf/index.md` first for architecture, commands and decisions.
 
+## Location
+
+- This repo (`chirag127/oriz-text`) is a Git submodule of the `oriz-apps` umbrella at `apps/oriz-text/`.
+- Workspace path: `C:/ws/repos/own/public/oriz-apps/apps/oriz-text` (it moved from `repos/own/public/oriz-text` on 2026-12-11).
+- The repo is self-contained: kit packages are vendored in `vendor/*.tgz`, and nothing reads sibling folders.
+- To refresh the kit, copy new tarballs from `C:/ws/repos/own/public/oriz-kit/.tarballs` (three folders up, then `oriz-kit/.tarballs`) into `vendor/`.
+- Commit and push here first, then bump the `apps/oriz-text` pointer in `oriz-apps`.
+
 ## Stack
 
 - Next.js 16.5.1 App Router with `output: 'export'`, `basePath: '/text'` and `trailingSlash: true`.
