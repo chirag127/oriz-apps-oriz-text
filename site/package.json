@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Free browser-only text tools on oriz.in/text: counters, case and line tools, diff, Markdown, readability, transliteration, text to speech and optional AI writing help.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
