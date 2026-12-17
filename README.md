@@ -25,4 +25,4 @@ See `AGENTS.md` and `okf/index.md` for architecture and rules.
 
 ## License
 
-MIT
+AGPL-3.0-or-later

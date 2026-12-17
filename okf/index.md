@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Text knowledge
 description: Architecture, commands and decisions for oriz-text (21 browser-only text tools under oriz.in/text/).
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz Text knowledge
