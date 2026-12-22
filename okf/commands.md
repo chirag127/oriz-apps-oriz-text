@@ -1,10 +1,9 @@
 ---
 type: Reference
-description: Commands for building, checking and deploying oriz-text.
+title: "Commands"
+description: "Commands for building, checking and deploying oriz-text."
 tags: [commands, ci]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Commands

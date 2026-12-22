@@ -1,10 +1,9 @@
 ---
 type: Architecture
-description: How oriz-text builds 21 static text tool routes under /text/ for a static-assets-only Cloudflare Worker.
+title: "Architecture"
+description: "How oriz-text builds 21 static text tool routes under /text/ for a static-assets-only Cloudflare Worker."
 tags: [architecture, nextjs, pwa, cloudflare, text]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture

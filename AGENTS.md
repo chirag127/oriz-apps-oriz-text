@@ -1,37 +1,30 @@
 # Oriz Text: agent instructions
 
-Free browser-only text tools served under `oriz.in/text/` from one static-assets-only Cloudflare Worker (`oriz-text`).
-
-Read `okf/index.md` first for architecture, commands and decisions.
-
-## Location
-
-- This repo (`chirag127/oriz-text`) is a Git submodule of the `oriz-apps` umbrella at `apps/oriz-text/`.
-- Workspace path: `C:/ws/repos/own/public/oriz-apps/apps/oriz-text` (it moved from `repos/own/public/oriz-text` on 2026-12-11).
-- The repo is self-contained: kit packages are vendored in `vendor/*.tgz`, and nothing reads sibling folders.
-- To refresh the kit, copy new tarballs from `C:/ws/repos/own/public/oriz-kit/.tarballs` (three folders up, then `oriz-kit/.tarballs`) into `vendor/`.
-- Commit and push here first, then bump the `apps/oriz-text` pointer in `oriz-apps`.
-
-## Stack
-
-- Next.js 16.5.1 App Router with `output: 'export'`, `basePath: '/text'` and `trailingSlash: true`.
-- Webpack build (`next build --webpack`), Serwist 9.6.0 PWA (`app/sw.ts` -> `public/sw.js`).
-- React 19, Tailwind CSS 4, shadcn/ui default look on Base UI (`@base-ui/react`), Lucide icons.
-- Shared kit vendored in `vendor/*.tgz`: `@chirag127/layout`, `@chirag127/seo`, `@chirag127/oz-ai`, `@chirag127/ai-settings`, `@chirag127/consent`, `@chirag127/ads`.
-- Pagefind 1.6.0 indexes `out/` into `out/pagefind/`.
-- TypeScript strict, Biome, Vitest, Playwright + `@axe-core/playwright`.
-
 ## Commands
 
-| Job | Command | Healthy output (tail) |
-| --- | --- | --- |
-| Type-check | `pnpm typecheck` | no output, exit 0 |
-| Lint | `pnpm lint` | `Checked N files in ...ms. No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  N passed (N)` |
-| Build | `pnpm build` | `file check OK: N/19000 files, 0 oversized, 0 .map files` |
-| JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
-| E2E + axe | `pnpm test:e2e` | `N passed` |
-| Local preview | `pnpm preview` | `Serving ... at http://127.0.0.1:4323/text/` |
+Run in `site`; commands come from `site/package.json`.
+
+- Install: `pnpm install`.
+- dev: `pnpm run dev`.
+- build: `pnpm run build`.
+- typecheck: `pnpm run typecheck`.
+- check: `pnpm run check`.
+- lint: `pnpm run lint`.
+- test: `pnpm run test`.
+- check:budget: `pnpm run check:budget`.
+- preview: `pnpm run preview`.
+
+## Ownership
+
+- This scope is `subs/oriz-apps/subs/oriz-apps-oriz-text` inside the ORIZ family.
+- Repository knowledge: [okf/index.md](./okf/index.md).
+- Family instructions: [oriz-site AGENTS.md](../../../../AGENTS.md).
+- Workspace standards: [C:/ws/AGENTS.md](../../../../../../../../AGENTS.md).
+- Parent instructions: [AGENTS.md](../../AGENTS.md).
+- Parent bundle: [okf/index.md](../../okf/index.md).
+- Parent instructions: [AGENTS.md](../../AGENTS.md).
+- Put implementation details and review lessons in the owning repository bundle. Work in the child first, then update parent Git pointers bottom-up.
+- This checkout still uses Next.js according to its manifest. That is a retained implementation, not the family's current Astro direction.
 
 ## Rules
 
@@ -41,3 +34,4 @@ Read `okf/index.md` first for architecture, commands and decisions.
 - AI runs only in the browser via `@chirag127/oz-ai` + `<AiAssist>`, after once-per-device consent. Never place ads on AI tool pages.
 - Every tool is registered once in `lib/tools/registry.ts` (drives sidebar, home page, sitemap, `llms.txt`, SEO and JSON-LD).
 - OKF v0.3 notes live in `okf/`. Never create `CLAUDE.md` or `log.md`.
+- Keep credentials out of tracked files. Preserve existing child work. Do not create CLAUDE.md or log.md.

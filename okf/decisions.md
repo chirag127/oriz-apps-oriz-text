@@ -1,10 +1,9 @@
 ---
 type: Reference
-description: Migration and library decisions for oriz-text (round 21).
+title: "Decisions"
+description: "Migration and library decisions for oriz-text (round 21)."
 tags: [decisions, migration, libraries]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions
