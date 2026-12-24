@@ -5,13 +5,16 @@ Free, browser-only text tools at [oriz.in/text](https://oriz.in/text/): word cou
 ## Where this repo lives
 
 - Repo: `chirag127/oriz-text`.
-- It is a Git submodule of the `oriz-apps` umbrella (`chirag127/oriz-apps`) at `apps/oriz-text/`.
-- Workspace path: `C:/ws/repos/own/public/oriz-apps/apps/oriz-text`.
-- It is self-contained. Kit packages are vendored in `vendor/*.tgz`.
+- It is a Git submodule of the `oriz-apps` umbrella (`chirag127/oriz-apps`) at `subs/oriz-apps-oriz-text/`.
+- The application and its package manifest live in `site/`.
+- It is self-contained. Kit packages are vendored in `site/vendor/*.tgz`.
 
 ## Commands
 
+Run these commands from the application's `site/` directory:
+
 ```sh
+cd site
 pnpm install
 pnpm typecheck
 pnpm lint
@@ -25,4 +28,4 @@ See `AGENTS.md` and `okf/index.md` for architecture and rules.
 
 ## License
 
-AGPL-3.0-or-later
+MIT

@@ -14,6 +14,8 @@ interface TextShellProps {
   readonly children: ReactNode;
 }
 
+const BASE_PATH = '/text';
+
 const ANALYTICS = {
   cloudflareToken: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN,
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID,
@@ -49,11 +51,31 @@ export function TextShell({ nav, footer, brandIcon, children }: TextShellProps) 
           footer={footer}
           search={{
             enabled: true,
-            bundlePath: '/text/pagefind/',
-            placeholder: 'Search text tools...',
-            onNavigate: (url) => router.push(url),
+            bundlePath: `${BASE_PATH}/pagefind/`,
+            placeholder: 'Search text tools…',
+            onNavigate: (url) => {
+              let destination: URL;
+              try {
+                destination = new URL(url, window.location.href);
+              } catch {
+                return;
+              }
+              if (destination.origin !== window.location.origin) return;
+
+              // Pagefind includes the deployed base path; Next adds it to router hrefs.
+              const path = destination.pathname;
+              const route =
+                path === BASE_PATH
+                  ? '/'
+                  : path.startsWith(`${BASE_PATH}/`)
+                    ? path.slice(BASE_PATH.length)
+                    : path;
+              // Removing the base must not turn a local path into a protocol-relative URL.
+              if (route.startsWith('//')) return;
+              router.push(`${route}${destination.search}${destination.hash}`);
+            },
           }}
-          mainClassName="block"
+          mainClassName="block min-w-0"
         >
           {children}
         </KitShell>

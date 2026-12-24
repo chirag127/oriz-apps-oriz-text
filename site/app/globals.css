@@ -1,6 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "@chirag127/oriz-design/globals.css";
+@import "@chirag127/oriz-shell/shell.css";
 /* Shell components from oriz-kit (@chirag127/layout) ship as built JS; let Tailwind scan them. */
 @source "../node_modules/@chirag127/layout/dist";
 @source "../node_modules/@chirag127/ai-settings/dist";
@@ -46,6 +45,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -76,6 +76,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -111,6 +112,26 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  :where(h1, h2, h3, h4) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    scroll-margin-block-start: 1.5rem;
+  }
+  :where(p) {
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  :where(button, a, summary) {
+    touch-action: manipulation;
+  }
+  select {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
 }
 
 @media print {
@@ -132,6 +153,14 @@
   }
 }
 
+.md-preview {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
 .md-preview h1 { font-size: 1.875rem; font-weight: 700; margin: 1.5rem 0 0.75rem; }
 .md-preview h2 { font-size: 1.5rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
 .md-preview h3 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; }

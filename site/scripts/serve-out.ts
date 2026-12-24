@@ -41,8 +41,15 @@ if (!existsSync(root)) {
 }
 
 createServer((req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
-  const full = decodeURIComponent(url.pathname);
+  let url: URL;
+  let full: string;
+  try {
+    url = new URL(req.url ?? '/', 'http://localhost');
+    full = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400, { 'content-type': 'text/plain' }).end('Bad URL');
+    return;
+  }
   if (full === BASE) {
     res.writeHead(307, { location: `${BASE}/${url.search}` }).end();
     return;

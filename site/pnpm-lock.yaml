@@ -201,8 +201,14 @@ importers:
         specifier: file:./vendor/chirag127-consent-0.2.0.tgz
         version: file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)
       '@chirag127/layout':
-        specifier: file:./vendor/chirag127-layout-0.2.1.tgz
-        version: file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:./vendor/chirag127-layout-0.2.1-2b76913f6b1a0cd06e79a2c35a3d6c7860892de269ebf6aafe05d2e780cf9203.tgz
+        version: file:vendor/chirag127-layout-0.2.1-2b76913f6b1a0cd06e79a2c35a3d6c7860892de269ebf6aafe05d2e780cf9203.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-design':
+        specifier: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design
+        version: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design(shadcn@4.24.1(supports-color@10.2.2))(tailwindcss@4.3.5)(tw-animate-css@1.4.0)
+      '@chirag127/oriz-shell':
+        specifier: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell
+        version: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@chirag127/oz-ai':
         specifier: file:vendor/chirag127-oz-ai-3.0.0.tgz
         version: file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)
@@ -585,14 +591,32 @@ packages:
     peerDependencies:
       react: ^19.3.0
 
-  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz':
-    resolution: {integrity: sha512-WrfHijEt9pGMc9yjbR0uDJANg4/gyciVvUlYQrVuIsdgTllo8lJeSdDmIUcUzVglonUbCIIu7BNQ49OBx+zeyA==, tarball: file:vendor/chirag127-layout-0.2.1.tgz}
+  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1-2b76913f6b1a0cd06e79a2c35a3d6c7860892de269ebf6aafe05d2e780cf9203.tgz':
+    resolution: {integrity: sha512-5iZ/Tnmj7R3j8iZegGRptt+pR/fPG79leAl0TqQ5lYJlkwk/jP5ud5Agsih0kfasurZqYz3rrdqEmgTXaPOhEw==, tarball: file:vendor/chirag127-layout-0.2.1-2b76913f6b1a0cd06e79a2c35a3d6c7860892de269ebf6aafe05d2e780cf9203.tgz}
     version: 0.2.1
     engines: {node: '>=22.14.0'}
     peerDependencies:
       next: ^16.0.0
       react: ^19.3.0
       react-dom: ^19.3.0
+
+  '@chirag127/oriz-design@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design':
+    resolution: {directory: ../../../../oriz-misc/subs/oriz-kit/packages/oriz-design, type: directory}
+    peerDependencies:
+      shadcn: ^4.24.1
+      tailwindcss: ^4.3.5
+      tw-animate-css: ^1.4.0
+
+  '@chirag127/oriz-shell@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell':
+    resolution: {directory: ../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell, type: directory}
+    peerDependencies:
+      astro: ^7.5.1
+      lucide-react: ^1.89.0
+      react: ^19.3.0
+      react-dom: ^19.3.0
+    peerDependenciesMeta:
+      astro:
+        optional: true
 
   '@chirag127/oz-ai@file:vendor/chirag127-oz-ai-3.0.0.tgz':
     resolution: {integrity: sha512-0/h4lFpgY67t7RtKrrNAn7/tgWzM/Xa8DW1ZTs60lTWBVXhyA86E6+twcIOKtrV4npKMCMlpcNt0+g7JOK61fw==, tarball: file:vendor/chirag127-oz-ai-3.0.0.tgz}
@@ -4193,7 +4217,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1-2b76913f6b1a0cd06e79a2c35a3d6c7860892de269ebf6aafe05d2e780cf9203.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
@@ -4206,6 +4230,29 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       tailwind-merge: 3.7.3
       tw-animate-css: 1.4.0
+    transitivePeerDependencies:
+      - '@date-fns/tz'
+      - '@types/react'
+      - '@types/react-dom'
+      - date-fns
+
+  '@chirag127/oriz-design@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design(shadcn@4.24.1(supports-color@10.2.2))(tailwindcss@4.3.5)(tw-animate-css@1.4.0)':
+    dependencies:
+      shadcn: 4.24.1(supports-color@10.2.2)
+      tailwindcss: 4.3.5
+      tw-animate-css: 1.4.0
+
+  '@chirag127/oriz-shell@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      class-variance-authority: 0.7.1
+      clsx: 2.1.1
+      cmdk: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react: 1.89.0(@types/react@19.3.3)(react@19.3.1)
+      radix-ui: 1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      tailwind-merge: 3.7.3
     transitivePeerDependencies:
       - '@date-fns/tz'
       - '@types/react'

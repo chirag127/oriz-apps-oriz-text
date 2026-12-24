@@ -15,7 +15,7 @@ export function MarkdownEditorTool() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(DRAFT_KEY);
-      if (saved) setMd(saved);
+      if (saved !== null) setMd(saved);
     } catch {
       // Storage blocked: start from the sample.
     }
