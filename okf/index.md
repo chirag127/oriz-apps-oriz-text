@@ -7,8 +7,8 @@ license: "MIT"
 
 # Oriz Text knowledge
 
-This repo lives in the `oriz-apps` umbrella at `apps/oriz-text/`.
+This checkout is `subs/oriz-apps-oriz-text` in the [oriz-apps umbrella](../../../okf/index.md).
 
-- [Architecture](architecture.md): repo location, routes, basePath, Worker static assets, kit packages and AI privacy rules.
-- [Commands](commands.md): build, typecheck, lint, test, budget, e2e and deploy commands.
-- [Decisions](decisions.md): migrated repos, library choices and 220 KB budget.
+* [Architecture](architecture.md) - How oriz-text builds 21 static text tool routes under /text/ for a static-assets-only Cloudflare Worker.
+* [Commands](commands.md) - Commands for building, checking and deploying oriz-text.
+* [Decisions](decisions.md) - Migration and library decisions for oriz-text (round 21).

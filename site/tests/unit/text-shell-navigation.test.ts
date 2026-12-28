@@ -20,9 +20,9 @@ vi.mock('@chirag127/consent', () => ({
   ConsentBanner: () => null,
   needsConsentBanner: () => false,
 }));
-vi.mock('@chirag127/layout', () => ({
-  SiteShell: ({ search }: { search: { onNavigate: (url: string) => void } }) => {
-    navigation.selectResult = search.onNavigate;
+vi.mock('@chirag127/oriz-shell/react', () => ({
+  OrizPageFrame: ({ header }: { header: { search: { onNavigate: (url: string) => void } } }) => {
+    navigation.selectResult = header.search.onNavigate;
     return null;
   },
 }));

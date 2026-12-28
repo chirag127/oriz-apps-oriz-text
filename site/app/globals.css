@@ -61,10 +61,10 @@
 
 @media print {
   .no-print,
-  .oriz-shell > div > a[href='#main-content'],
-  .oriz-shell > div > header,
-  .oriz-shell > div > footer,
-  .oriz-shell [data-slot='site-sidebar'] {
+  .oriz-shell > a[href='#main'],
+  .oriz-shell > header[data-oriz-header],
+  .oriz-shell > footer,
+  .oriz-shell > div > nav {
     display: none !important;
   }
 }
