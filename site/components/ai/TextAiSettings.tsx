@@ -1,6 +1,6 @@
 'use client';
 
-import { AiSettingsPanel } from '@chirag127/ai-settings';
+import { AiSettingsPanel } from '@chirag127/oriz-ai-settings';
 import { useMemo } from 'react';
 import { TEXT_AI_FEATURES } from './features';
 import { getAiStore } from './useTextAi';

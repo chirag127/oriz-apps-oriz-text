@@ -1,10 +1,10 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
 import { useMemo, useState } from 'react';
 import { Actions, StatGrid, TextField } from '@/components/tools/shared';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { readability } from '@/lib/text/stats';
+import { readability } from '@/lib/text/readability';
 
 const SAMPLE =
   'Plain English helps busy readers understand your point on the first pass. Keep sentences short and use everyday words where they fit. When a sentence grows past twenty-five words, split it into two clear thoughts so people do not lose the thread.';
@@ -33,7 +33,7 @@ export function ReadabilityTool() {
         testId="readability-input"
       />
       <Actions>
-        <Button variant="outline" size="sm" onClick={() => setText('')}>
+        <Button type="button" variant="outline" size="sm" onClick={() => setText('')}>
           Clear
         </Button>
       </Actions>

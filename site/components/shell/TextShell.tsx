@@ -1,9 +1,8 @@
 'use client';
 
-import { AdsProvider } from '@chirag127/ads';
-import { Analytics, ConsentBanner, needsConsentBanner } from '@chirag127/consent';
-import type { SiteFooterProps, SiteNav } from '@chirag127/layout';
-import { OrizPageFrame } from '@chirag127/oriz-shell/react';
+import { AdsProvider } from '@chirag127/oriz-ads';
+import type { SiteFooterProps, SiteNav } from '@chirag127/oriz-layout';
+import { OrizPageFrame } from '@chirag127/oriz-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -17,31 +16,12 @@ interface TextShellProps {
 
 const BASE_PATH = '/text';
 
-const ANALYTICS = {
-  cloudflareToken: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN,
-  ga4Id: process.env.NEXT_PUBLIC_GA4_ID,
-  clarityId: process.env.NEXT_PUBLIC_CLARITY_ID,
-  posthog:
-    process.env.NEXT_PUBLIC_POSTHOG_KEY && process.env.NEXT_PUBLIC_POSTHOG_HOST
-      ? { key: process.env.NEXT_PUBLIC_POSTHOG_KEY, host: process.env.NEXT_PUBLIC_POSTHOG_HOST }
-      : undefined,
-};
-
-const SHOW_CONSENT = needsConsentBanner({
-  gaId: ANALYTICS.ga4Id,
-  clarityId: ANALYTICS.clarityId,
-  posthog: ANALYTICS.posthog,
-});
-
-/** Client wrapper around the oriz-kit shell: supplies next/link, Pagefind search, consent and ads. */
+/** Client wrapper around the oriz-kit shell: supplies next/link, Pagefind search and inactive ads. */
 export function TextShell({ nav, footer, brandIcon, children }: TextShellProps) {
   const pathname = usePathname() ?? '/';
   const router = useRouter();
   return (
-    <AdsProvider
-      enabled={process.env.NEXT_PUBLIC_ADS_ENABLED}
-      client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
-    >
+    <AdsProvider enabled={false} client={undefined} consentRevision={1} routeClass="sensitive">
       <div className="oriz-shell">
         <OrizPageFrame
           sidebar={{
@@ -103,8 +83,6 @@ export function TextShell({ nav, footer, brandIcon, children }: TextShellProps) 
           {children}
         </OrizPageFrame>
       </div>
-      <Analytics {...ANALYTICS} />
-      {SHOW_CONSENT && <ConsentBanner privacyHref="/text/privacy/" />}
     </AdsProvider>
   );
 }

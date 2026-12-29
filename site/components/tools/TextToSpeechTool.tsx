@@ -1,11 +1,11 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
 import { PauseIcon, PlayIcon, SquareIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Actions, SelectField, TextField } from '@/components/tools/shared';
-import { Alert } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 import {
   estimateSpeakSeconds,
   loadTtsSettings,
@@ -201,15 +201,15 @@ export function TextToSpeechTool() {
       </div>
       <Actions>
         {state === 'speaking' ? (
-          <Button onClick={pause}>
+          <Button type="button" onClick={pause}>
             <PauseIcon aria-hidden="true" /> Pause
           </Button>
         ) : (
-          <Button onClick={play} disabled={segments.length === 0}>
+          <Button type="button" onClick={play} disabled={segments.length === 0}>
             <PlayIcon aria-hidden="true" /> {state === 'paused' ? 'Resume' : 'Play'}
           </Button>
         )}
-        <Button variant="outline" onClick={stop} disabled={state === 'idle'}>
+        <Button type="button" variant="outline" onClick={stop} disabled={state === 'idle'}>
           <SquareIcon aria-hidden="true" /> Stop
         </Button>
       </Actions>

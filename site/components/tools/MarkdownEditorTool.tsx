@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { useEffect, useMemo, useState } from 'react';
 import { Actions, CopyButton, DownloadButton, TextField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import { docStats, exportHtmlDocument, extractToc, SAMPLE_MARKDOWN } from '@/lib/text/markdown';
 
 const DRAFT_KEY = 'oriz-text:markdown-draft';
@@ -81,10 +81,10 @@ export function MarkdownEditorTool() {
           label="Download .html"
           type="text/html;charset=utf-8"
         />
-        <Button variant="outline" size="sm" onClick={() => window.print()}>
+        <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
           Print / PDF
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => setMd(SAMPLE_MARKDOWN)}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setMd(SAMPLE_MARKDOWN)}>
           Reset to sample
         </Button>
       </Actions>

@@ -1,8 +1,8 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
 import { useMemo, useState } from 'react';
 import { Check, InputField, Output, TextField } from '@/components/tools/shared';
-import { Alert } from '@/components/ui/alert';
 import { findReplace } from '@/lib/text/transform';
 
 const SAMPLE = 'Call 98765 43210 or 91234 56789 before 5 pm.\nEmail: hello@example.com';

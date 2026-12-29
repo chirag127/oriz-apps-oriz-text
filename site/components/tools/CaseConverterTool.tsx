@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { useMemo, useState } from 'react';
 import { Actions, Output, TextField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import { CASES, type CaseId, convertCase } from '@/lib/text/transform';
 
 const SAMPLE = 'parse HTTP response v2\nuser profile settings';
@@ -31,6 +31,7 @@ export function CaseConverterTool() {
         <div className="flex flex-wrap gap-2">
           {CASES.map((c) => (
             <Button
+              type="button"
               key={c.id}
               size="sm"
               variant={c.id === selected ? 'default' : 'outline'}
@@ -52,10 +53,10 @@ export function CaseConverterTool() {
         rows={6}
       />
       <Actions>
-        <Button variant="ghost" size="sm" onClick={() => setText(result)} disabled={!result}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setText(result)} disabled={!result}>
           Move result back to input
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => setText('')}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setText('')}>
           Clear
         </Button>
       </Actions>

@@ -1,7 +1,7 @@
 'use client';
 
-import { type AiSettingsStore, createAiSettingsStore, createSettingsClient } from '@chirag127/ai-settings';
-import type { AiClient } from '@chirag127/oz-ai';
+import { type AiSettingsStore, createAiSettingsStore, createSettingsClient } from '@chirag127/oriz-ai-settings';
+import type { AiClient } from '@chirag127/oriz-ai';
 import { useEffect, useMemo } from 'react';
 
 let sharedStore: AiSettingsStore | null = null;

@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { useState } from 'react';
 import { Actions, Check, InputField, Output, TextField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import {
   addPrefixSuffix,
   dedupeLines,
@@ -47,12 +47,14 @@ export function LineToolsTool() {
 
       <Actions>
         <Button
+          type="button"
           size="sm"
           onClick={() => run(sortLines(text, { numeric, caseInsensitive, removeEmpty }), 'Sorted A to Z.')}
         >
           Sort A–Z
         </Button>
         <Button
+          type="button"
           size="sm"
           variant="outline"
           onClick={() =>
@@ -65,6 +67,7 @@ export function LineToolsTool() {
           Sort Z–A
         </Button>
         <Button
+          type="button"
           size="sm"
           variant="outline"
           onClick={() => run(sortLines(text, { byLength: true, removeEmpty }), 'Sorted shortest to longest.')}
@@ -72,6 +75,7 @@ export function LineToolsTool() {
           Sort by length
         </Button>
         <Button
+          type="button"
           size="sm"
           variant="outline"
           onClick={() => {
@@ -81,13 +85,28 @@ export function LineToolsTool() {
         >
           Remove duplicates
         </Button>
-        <Button size="sm" variant="outline" onClick={() => run(reverseLines(text), 'Reversed line order.')}>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => run(reverseLines(text), 'Reversed line order.')}
+        >
           Reverse
         </Button>
-        <Button size="sm" variant="outline" onClick={() => run(shuffleLines(text), 'Shuffled lines.')}>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => run(shuffleLines(text), 'Shuffled lines.')}
+        >
           Shuffle
         </Button>
-        <Button size="sm" variant="outline" onClick={() => run(numberLines(text), 'Added line numbers.')}>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => run(numberLines(text), 'Added line numbers.')}
+        >
           Number lines
         </Button>
       </Actions>
@@ -96,6 +115,7 @@ export function LineToolsTool() {
         <InputField label="Prefix" value={prefix} onChange={setPrefix} placeholder="- " />
         <InputField label="Suffix" value={suffix} onChange={setSuffix} placeholder="," />
         <Button
+          type="button"
           size="sm"
           variant="outline"
           onClick={() => run(addPrefixSuffix(text, prefix, suffix), 'Applied prefix and suffix.')}

@@ -1,10 +1,10 @@
 'use client';
 
-import { chromeSummarize } from '@chirag127/oz-ai';
+import { chromeSummarize } from '@chirag127/oriz-ai';
+import { Button } from '@chirag127/oriz-ui/button';
 import { useMemo, useState } from 'react';
 import { AiBox } from '@/components/ai/AiBox';
 import { Actions, InputField, Output, TextField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import { extractiveSummary } from '@/lib/text/writing';
 
 const SAMPLE =
@@ -50,7 +50,7 @@ export function SummarizerTool() {
         rows={5}
       />
       <Actions>
-        <Button variant="outline" onClick={() => void runChrome()} disabled={!text.trim()}>
+        <Button type="button" variant="outline" onClick={() => void runChrome()} disabled={!text.trim()}>
           Summarize with Chrome on-device AI
         </Button>
       </Actions>

@@ -1,11 +1,11 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AiBox } from '@/components/ai/AiBox';
 import { Actions, CopyButton, InputField, SelectField } from '@/components/tools/shared';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { generateNames, KINDS, type NameKind, VIBES, type Vibe } from '@/lib/text/names';
 
 export function NameGeneratorTool() {
@@ -45,7 +45,9 @@ export function NameGeneratorTool() {
         />
       </div>
       <Actions>
-        <Button onClick={() => setSeed((s) => s + 1)}>More ideas</Button>
+        <Button type="button" onClick={() => setSeed((s) => s + 1)}>
+          More ideas
+        </Button>
         <CopyButton text={names.map((n) => n.name).join('\n')} label="Copy all names" />
       </Actions>
       <ul className="grid gap-3 sm:grid-cols-2" data-testid="name-results">

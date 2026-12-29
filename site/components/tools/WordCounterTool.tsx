@@ -1,9 +1,9 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
 import { useMemo, useState } from 'react';
 import { Actions, Check, CopyButton, StatGrid, TextField } from '@/components/tools/shared';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { formatMinutes, READING_WPM, SPEAKING_WPM, textStats, topWords } from '@/lib/text/stats';
 
 const LIMITS = [
@@ -36,7 +36,7 @@ export function WordCounterTool() {
       />
       <Actions>
         <CopyButton text={text} label="Copy text" />
-        <Button variant="outline" size="sm" onClick={() => setText('')}>
+        <Button type="button" variant="outline" size="sm" onClick={() => setText('')}>
           Clear
         </Button>
       </Actions>

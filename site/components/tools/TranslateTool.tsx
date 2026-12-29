@@ -1,10 +1,10 @@
 'use client';
 
-import { chromeTranslate } from '@chirag127/oz-ai';
+import { chromeTranslate } from '@chirag127/oriz-ai';
+import { Button } from '@chirag127/oriz-ui/button';
 import { useState } from 'react';
 import { AiBox } from '@/components/ai/AiBox';
 import { Actions, Output, SelectField, TextField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import { TRANSLATE_LANGUAGES } from '@/lib/text/translate-langs';
 
 const LANG_OPTIONS = TRANSLATE_LANGUAGES.map((l) => ({ value: l.code, label: l.name }));
@@ -63,7 +63,7 @@ export function TranslateTool() {
         testId="translate-input"
       />
       <Actions>
-        <Button onClick={() => void runChrome()} disabled={busy || !text.trim()}>
+        <Button type="button" onClick={() => void runChrome()} disabled={busy || !text.trim()}>
           {busy ? 'Translating…' : 'Translate on this device'}
         </Button>
       </Actions>

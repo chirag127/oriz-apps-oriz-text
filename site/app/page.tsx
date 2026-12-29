@@ -1,8 +1,8 @@
-import { JsonLd, webSiteJsonLd } from '@chirag127/seo';
+import { JsonLd, webSiteJsonLd } from '@chirag127/oriz-seo';
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { ArrowRightIcon, ShieldCheckIcon, SparklesIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
 import { fullUrl, pageMetadata, SITE } from '@/lib/seo';
 import { TOOL_GROUPS, TOOLS, toolHref } from '@/lib/tools/registry';
 

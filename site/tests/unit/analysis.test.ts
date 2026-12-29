@@ -3,7 +3,8 @@ import { compareLines, compareWords, formatUnifiedDiff } from '@/lib/text/diff';
 import { headlineIdeas } from '@/lib/text/headlines';
 import { detectLanguageOffline } from '@/lib/text/language';
 import { docStats, exportHtmlDocument, extractToc, headingSlug } from '@/lib/text/markdown';
-import { fleschBand, formatMinutes, readability, textStats, topWords } from '@/lib/text/stats';
+import { fleschBand, readability } from '@/lib/text/readability';
+import { formatMinutes, textStats, topWords } from '@/lib/text/stats';
 import { INDIC_SCRIPTS, transliterateIndic } from '@/lib/text/transliterate';
 import { inspectUnicode } from '@/lib/text/unicode';
 

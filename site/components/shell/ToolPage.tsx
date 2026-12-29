@@ -1,13 +1,13 @@
 // Server component: static SEO frame shared by every tool page (h1, privacy badge, tool box,
 // optional AdSlot for non-AI tools only, HowTo steps, FAQ accordion, related links, JSON-LD).
-import { AdSlot } from '@chirag127/ads';
-import { JsonLd } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { JsonLd } from '@chirag127/oriz-seo';
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { ArrowRightIcon, ShieldCheckIcon, SparklesIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { Badge } from '@/components/ui/badge';
 import { pageMetadata, toolJsonLd } from '@/lib/seo';
 import { getRelatedTools, getTool, toolHref } from '@/lib/tools/registry';
 

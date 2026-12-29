@@ -18,6 +18,12 @@ minimumReleaseAgeExclude:
   - miniflare@5.20261208.0
   - workerd@1.20261208.1
   - wrangler@4.173.0
-# @chirag127/ai-settings depends on @chirag127/oz-ai, which is not on npm yet: use the vendored tarball.
+# @chirag127/oriz-ai-settings depends on @chirag127/oriz-ai, which is not on npm yet: use the vendored tarball.
 overrides:
-  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz"
+  "@chirag127/oriz-ai": "file:./vendor/chirag127-oriz-ai-4.1.0.tgz"
+  "@chirag127/oriz-core": "file:./vendor/chirag127-oriz-core-0.1.0.tgz"
+  "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0.tgz"
+  "@chirag127/oriz-search": "file:./vendor/chirag127-oriz-search-0.1.0.tgz"
+  "@chirag127/oriz-ui": "file:./vendor/chirag127-oriz-ui-0.1.0.tgz"
+  "@chirag127/oriz-react": "file:./vendor/chirag127-oriz-react-0.1.0.tgz"
+  "@chirag127/oriz-theme": "file:./vendor/chirag127-oriz-theme-0.1.0.tgz"

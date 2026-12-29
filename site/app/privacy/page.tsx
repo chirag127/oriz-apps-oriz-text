@@ -1,4 +1,4 @@
-import { JsonLd } from '@chirag127/seo';
+import { JsonLd } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
 import { crumbsJsonLd, pageMetadata } from '@/lib/seo';

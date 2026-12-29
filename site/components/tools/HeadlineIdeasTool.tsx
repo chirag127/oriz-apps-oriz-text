@@ -1,9 +1,9 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { useMemo, useState } from 'react';
 import { AiBox } from '@/components/ai/AiBox';
 import { CopyButton, InputField } from '@/components/tools/shared';
-import { Badge } from '@/components/ui/badge';
 import { headlineIdeas } from '@/lib/text/headlines';
 
 export function HeadlineIdeasTool() {

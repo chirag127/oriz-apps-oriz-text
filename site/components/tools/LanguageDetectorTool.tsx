@@ -1,10 +1,10 @@
 'use client';
 
-import { chromeDetectLanguage } from '@chirag127/oz-ai';
+import { chromeDetectLanguage } from '@chirag127/oriz-ai';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
 import { useEffect, useState } from 'react';
 import { Actions, TextField } from '@/components/tools/shared';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import type { LanguageGuess } from '@/lib/text/language';
 
 const SAMPLES = [
@@ -57,11 +57,11 @@ export function LanguageDetectorTool() {
       />
       <Actions>
         {SAMPLES.map((s) => (
-          <Button key={s.label} variant="outline" size="sm" onClick={() => setText(s.text)}>
+          <Button type="button" key={s.label} variant="outline" size="sm" onClick={() => setText(s.text)}>
             Sample: {s.label}
           </Button>
         ))}
-        <Button variant="ghost" size="sm" onClick={() => setText('')}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setText('')}>
           Clear
         </Button>
       </Actions>

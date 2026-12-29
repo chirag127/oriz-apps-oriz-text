@@ -1,9 +1,9 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
 import { useMemo, useState } from 'react';
 import { Actions, TextField } from '@/components/tools/shared';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { inspectUnicode } from '@/lib/text/unicode';
 
 const SAMPLE = 'Namaste नमस्ते​ ₹1,000';
@@ -25,10 +25,10 @@ export function UnicodeInspectorTool() {
         testId="unicode-input"
       />
       <Actions>
-        <Button variant="outline" size="sm" onClick={() => setText(SAMPLE)}>
+        <Button type="button" variant="outline" size="sm" onClick={() => setText(SAMPLE)}>
           Load sample (has zero-width space)
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => setText('')}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setText('')}>
           Clear
         </Button>
         {hiddenCount > 0 && (

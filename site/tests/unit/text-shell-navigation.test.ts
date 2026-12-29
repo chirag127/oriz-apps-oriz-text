@@ -12,15 +12,10 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/',
   useRouter: () => ({ push: navigation.push }),
 }));
-vi.mock('@chirag127/ads', () => ({
+vi.mock('@chirag127/oriz-ads', () => ({
   AdsProvider: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock('@chirag127/consent', () => ({
-  Analytics: () => null,
-  ConsentBanner: () => null,
-  needsConsentBanner: () => false,
-}));
-vi.mock('@chirag127/oriz-shell/react', () => ({
+vi.mock('@chirag127/oriz-react', () => ({
   OrizPageFrame: ({ header }: { header: { search: { onNavigate: (url: string) => void } } }) => {
     navigation.selectResult = header.search.onNavigate;
     return null;

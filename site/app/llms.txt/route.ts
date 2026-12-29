@@ -1,4 +1,4 @@
-import { createLlmsTxtResponse } from '@chirag127/seo';
+import { createLlmsTxtResponse } from '@chirag127/oriz-seo';
 import { fullUrl, SITE } from '@/lib/seo';
 import { TOOL_GROUPS, TOOLS, toolHref } from '@/lib/tools/registry';
 

@@ -95,7 +95,10 @@ test('smoke: dark mode passes axe on a tool page', async ({ page }) => {
 
 test('word counter updates counts as you type', async ({ page }) => {
   await page.goto('/text/word-counter/');
-  await page.getByTestId('word-counter-input').fill('One two three. Four five!');
+  const input = page.getByTestId('word-counter-input');
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(input).toHaveValue('');
+  await input.fill('One two three. Four five!');
   const stats = page.getByTestId('word-counter-stats');
   await expect(stats.getByText('Words').locator('..')).toContainText('5');
   await expect(stats.getByText('Sentences').locator('..')).toContainText('2');

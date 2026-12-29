@@ -1,4 +1,4 @@
-import type { AiFeature } from '@chirag127/ai-settings';
+import type { AiFeature } from '@chirag127/oriz-ai-settings';
 
 /**
  * Every AI feature in Oriz Text, for the per-feature privacy list on /settings/.

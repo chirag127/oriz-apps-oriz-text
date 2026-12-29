@@ -1,6 +1,6 @@
 // Server component: builds the sidebar nav from lib/tools/registry.ts at build time
 // so tool descriptions and FAQs stay off the client JS bundle.
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+import type { NavGroup, SiteNav } from '@chirag127/oriz-layout';
 import type { ReactNode } from 'react';
 import { TOOL_GROUPS, TOOLS, toolHref } from '@/lib/tools/registry';
 import { TextShell } from './TextShell';

@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { useMemo, useState } from 'react';
 import { Actions, Output, SelectField, TextField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import { INDIC_SCRIPTS, transliterateIndic } from '@/lib/text/transliterate';
 
 const OPTIONS = INDIC_SCRIPTS.map((s) => ({ value: s.id, label: s.label }));
@@ -25,6 +25,7 @@ export function TransliterateTool() {
       <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
         <SelectField label="From script" value={from} onChange={setFrom} options={OPTIONS} />
         <Button
+          type="button"
           variant="outline"
           size="sm"
           onClick={() => {
@@ -47,6 +48,7 @@ export function TransliterateTool() {
       />
       <Actions>
         <Button
+          type="button"
           variant="ghost"
           size="sm"
           onClick={() => setText(INDIC_SCRIPTS.find((s) => s.id === from)?.sample ?? '')}

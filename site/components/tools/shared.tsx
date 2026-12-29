@@ -1,10 +1,10 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { CheckIcon, CopyIcon, DownloadIcon } from 'lucide-react';
 import { type ReactNode, useId, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
 interface TextFieldProps {
@@ -153,6 +153,7 @@ export function CopyButton({ text, label = 'Copy' }: { readonly text: string; re
   const [done, setDone] = useState(false);
   return (
     <Button
+      type="button"
       variant="outline"
       size="sm"
       disabled={!text}
@@ -190,7 +191,13 @@ export function DownloadButton({
   readonly type?: string;
 }) {
   return (
-    <Button variant="outline" size="sm" disabled={!text} onClick={() => downloadText(text, filename, type)}>
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      disabled={!text}
+      onClick={() => downloadText(text, filename, type)}
+    >
       <DownloadIcon aria-hidden="true" />
       {label}
     </Button>

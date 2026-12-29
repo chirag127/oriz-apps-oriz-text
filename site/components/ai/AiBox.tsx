@@ -1,7 +1,7 @@
 'use client';
 
-import { AiAssist, privacyFor, useAiSettings } from '@chirag127/ai-settings';
-import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
+import { AiAssist, privacyFor, useAiSettings } from '@chirag127/oriz-ai-settings';
+import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oriz-ai';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Actions, CopyButton, TextField } from '@/components/tools/shared';

@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { useState } from 'react';
 import { Actions, Check, InputField, Output, SelectField } from '@/components/tools/shared';
-import { Button } from '@/components/ui/button';
 import { type LoremUnit, lorem } from '@/lib/text/transform';
 
 export function LoremTool() {
@@ -41,7 +41,9 @@ export function LoremTool() {
         <Check label="Start with the classic opening" checked={classic} onChange={setClassic} />
       </div>
       <Actions>
-        <Button onClick={() => generate()}>Generate</Button>
+        <Button type="button" onClick={() => generate()}>
+          Generate
+        </Button>
       </Actions>
       <Output
         label="Placeholder text"
