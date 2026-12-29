@@ -128,4 +128,3 @@ export function formatMinutes(minutes: number): string {
   const s = seconds % 60;
   return s === 0 ? `${m} min` : `${m} min ${s} sec`;
 }
-
