@@ -64,7 +64,8 @@ export function MarkdownEditorTool() {
       </div>
       <p className="text-sm text-muted-foreground">
         {stats.words} words, {stats.chars} characters, {stats.lines} lines, about {stats.readingMinutes} min
-        read. Draft autosaves on this device.
+        read. Draft autosaves on this device. External embedded media is blocked in the preview and HTML
+        export; embedded raster data images remain available.
       </p>
       <Actions>
         <CopyButton text={md} label="Copy Markdown" />

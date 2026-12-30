@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -86,8 +87,9 @@ test('smoke: unknown route renders the 404 page', async ({ page }) => {
   await expectNoSeriousViolations(page);
 });
 
-test('smoke: dark mode passes axe on a tool page', async ({ page }) => {
+test('smoke: system dark mode passes axe on a tool page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => localStorage.setItem('theme', 'system'));
   await page.goto('/text/word-counter/');
   await expect(page.locator('html')).toHaveClass(/dark/);
   await expectNoSeriousViolations(page);
@@ -126,6 +128,7 @@ test('text diff reports added and removed lines', async ({ page }) => {
 
 test('markdown editor renders a sanitized preview', async ({ page }) => {
   await page.goto('/text/markdown-editor/');
+  await expect(page.getByTestId('md-preview').locator('h1')).toHaveText('Welcome to Markdown Studio');
   await page.getByTestId('md-input').fill('# Hello\n\n<img src=x onerror="alert(1)">\n\n- item');
   const preview = page.getByTestId('md-preview');
   await expect(preview.locator('h1#hello')).toHaveText('Hello');
@@ -133,10 +136,64 @@ test('markdown editor renders a sanitized preview', async ({ page }) => {
   await expect(preview.locator('img')).not.toHaveAttribute('onerror', /.*/);
 });
 
+test('markdown preview and exported HTML do not load remote resources', async ({ page, context }) => {
+  const remoteRequests: string[] = [];
+  await context.route(/(?:markdown-privacy\.invalid|\/markdown-privacy-asset\/)/, (route) => {
+    remoteRequests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/text/markdown-editor/');
+  await expect(page.getByTestId('md-preview').locator('h1')).toHaveText('Welcome to Markdown Studio');
+  await page.getByTestId('md-input').fill([
+    '# Safe heading',
+    '',
+    '**Bold** and [safe link](https://example.com/).',
+    '',
+    '![remote](https://markdown-privacy.invalid/markdown.png)',
+    '',
+    '<img src="https://markdown-privacy.invalid/image.png" srcset="https://markdown-privacy.invalid/set.png 2x" onerror="alert(1)">',
+    '<img alt="relative" src="/markdown-privacy-asset/tracker.png">',
+    '<img alt="svg data" src="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=">',
+    '<svg><image href="https://markdown-privacy.invalid/svg.png"/><use href="https://markdown-privacy.invalid/sprite.svg#x"/></svg>',
+    '<video poster="https://markdown-privacy.invalid/poster.png"><source src="https://markdown-privacy.invalid/video.mp4"></video>',
+    '<img alt="embedded" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=">',
+  ].join('\n'));
+  const preview = page.getByTestId('md-preview');
+  await expect(preview.locator('h1')).toHaveText('Safe heading');
+  await expect(preview.locator('strong')).toHaveText('Bold');
+  await expect(preview.getByRole('link', { name: 'safe link' })).toHaveAttribute('href', 'https://example.com/');
+  await expect(preview.locator('img[alt="embedded"]')).toHaveAttribute('src', /^data:image\/png;base64,/);
+  await expect(preview.locator('img[alt="remote"]')).not.toHaveAttribute('src', /.*/);
+  await expect(preview.locator('img[alt="relative"]')).not.toHaveAttribute('src', /.*/);
+  await expect(preview.locator('img[alt="svg data"]')).not.toHaveAttribute('src', /.*/);
+  await expect(preview.locator('[srcset], [poster], svg, [onerror]')).toHaveCount(0);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download .html' }).click(),
+  ]);
+  const html = await readFile(await download.path(), 'utf8');
+  await context.route('http://127.0.0.1:4343/markdown-export-test', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: html }),
+  );
+  await page.goto('http://127.0.0.1:4343/markdown-export-test', { waitUntil: 'networkidle' });
+  await expect(page.locator('h1')).toHaveText('Safe heading');
+  await expect(page.locator('strong')).toHaveText('Bold');
+  await expect(page.getByRole('link', { name: 'safe link' })).toHaveAttribute('href', 'https://example.com/');
+  await expect(page.locator('img[alt="embedded"]')).toHaveAttribute('src', /^data:image\/png;base64,/);
+  await expect(page.locator('img[alt="remote"]')).not.toHaveAttribute('src', /.*/);
+  await expect(page.locator('img[alt="relative"]')).not.toHaveAttribute('src', /.*/);
+  await expect(page.locator('img[alt="svg data"]')).not.toHaveAttribute('src', /.*/);
+  await expect(page.locator('[srcset], [poster], svg, [onerror]')).toHaveCount(0);
+  expect(remoteRequests).toEqual([]);
+});
+
 test('transliterate converts ITRANS to Devanagari', async ({ page }) => {
   await page.goto('/text/transliterate/');
   await page.getByTestId('translit-input').fill('namaste');
   await expect(page.getByTestId('translit-output')).toHaveValue('नमस्ते');
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(page.getByTestId('translit-input')).toHaveValue('नमस्ते');
+  await expect(page.getByTestId('translit-output')).toHaveValue('namaste');
 });
 
 test('language detector identifies Hindi offline', async ({ page }) => {

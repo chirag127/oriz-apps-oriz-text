@@ -9,6 +9,12 @@ let hooked = false;
 function ensurePurifyHook(): void {
   if (hooked || typeof window === 'undefined') return;
   hooked = true;
+  DOMPurify.addHook('uponSanitizeAttribute', (node, data) => {
+    // Only embedded raster images can load automatically; all other resource URLs are blocked.
+    if (data.attrName === 'src' && !(node.nodeName === 'IMG' && /^data:image\/(?:png|jpeg|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i.test(data.attrValue))) {
+      data.keepAttr = false;
+    }
+  });
   DOMPurify.addHook('afterSanitizeAttributes', (node) => {
     // GFM task-list checkboxes have no label; give them one so screen readers announce state.
     if (node.tagName === 'INPUT' && node.getAttribute('type') === 'checkbox') {
@@ -37,8 +43,10 @@ export function renderMarkdownHtml(md: string): string {
   });
   const raw = marked.parse(md, { async: false }) as string;
   return DOMPurify.sanitize(raw, {
+    USE_PROFILES: { html: true },
     ADD_ATTR: ['target', 'rel', 'id', 'class', 'align'],
     ADD_TAGS: ['input'],
-    FORBID_ATTR: ['style', 'onerror', 'onload'],
+    FORBID_TAGS: ['style'],
+    FORBID_ATTR: ['style', 'srcset', 'poster', 'background', 'onerror', 'onload'],
   });
 }
